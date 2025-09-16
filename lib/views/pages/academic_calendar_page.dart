@@ -10,6 +10,8 @@ class AcademicCalendar extends StatefulWidget {
 }
 
 class _AcademicCalendarState extends State<AcademicCalendar> {
+  CalendarView weekView = CalendarView.week;
+  CalendarView dayView = CalendarView.day;
   String? menuItem = 'e2';
 
   @override
@@ -41,7 +43,7 @@ class _AcademicCalendarState extends State<AcademicCalendar> {
             ],
           ),
         ),
-        Expanded(child: SfCalendar(key: ValueKey(menuItem), view: menuItem == 'e1' ? CalendarView.day : CalendarView.week,))
+        Expanded(child: SfCalendar(key: ValueKey(menuItem), view: menuItem == 'e1' ? dayView : weekView,))
       ],
     );
   }

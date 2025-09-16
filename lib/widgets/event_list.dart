@@ -3,6 +3,7 @@ import 'package:current/data/notifiers.dart';
 import 'package:current/widgets/title_card.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class EventList extends StatefulWidget {
   const EventList({super.key});
@@ -22,11 +23,13 @@ class _EventListState extends State<EventList> {
   ];
   @override
   Widget build(BuildContext context) {
+    final List<Event> eventList = context.watch<EventManager>().events;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TitleCard(title: 'Coming up'),
         ...List.generate(displayEvents.length, (index) => EventCard(event: displayEvents.elementAt(index)),),
+        ...List.generate(eventList.length, (index) => EventCard(event: eventList[index])),
         Divider(),
       ],
     );
